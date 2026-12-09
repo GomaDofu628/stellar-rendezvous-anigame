@@ -7,224 +7,204 @@
 <meta name="description" content="RAY Presents ステラランデヴー ～ANIME×GAME=SONGS～ 2027.1.17 SUN 渋谷FOWS">
 <meta property="og:title" content="ステラランデヴー ANIME×GAME=SONGS">
 <meta property="og:description" content="2027.1.17 SUN 渋谷FOWS / 1部 11:20 START・2部 17:50 START">
-<meta property="og:image" content="flyer.png">
+<meta property="og:image" content="flyer_2.jpg">
 <link rel="icon" type="image/png" href="x-icon.png">
 <link rel="apple-touch-icon" href="x-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#d9d1bd;
-    --ink:#000;
+    --bg:#f5f1e8;            /* 背景：白に近いベージュ */
+    --panel:#ffffff;         /* 枠・ボックスの塗り */
+    --navy:#031a2e;
+    --blue:#0a4fd0;
+    --aurora:linear-gradient(120deg,#0a4fd0 0%,#00c8a8 33%,#0a4fd0 58%,#8b5cff 82%,#0a4fd0 100%);
     /* デザイン原寸1080pxを基準にした単位。スマホ幅にぴったり追従、PCでは最大560px幅 */
     --d:min(0.0926vw, 0.5185px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:"Noto Sans JP",sans-serif;
-    overflow-x:hidden;
-  }
+  body{background:var(--bg);color:#000;font-family:"Noto Sans JP",sans-serif;overflow-x:hidden}
+  [id]{scroll-margin-top:calc(var(--d)*170)}
   a{color:inherit;text-decoration:none}
   img{max-width:100%;display:block}
-  .wrap{width:100%;max-width:560px;margin:0 auto;position:relative;overflow:hidden}
-  .en{font-family:"Jost","Noto Sans JP",sans-serif}
+  .wrap{width:100%;max-width:560px;margin:0 auto;position:relative;overflow:hidden;padding-top:calc(var(--d)*148)}
+
+  /* ---------- 固定ヘッダー & メニュー ---------- */
+  .hdr{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;height:calc(var(--d)*148);background:var(--navy);z-index:300}
+  .hdr .hlogo{position:absolute;left:calc(var(--d)*52);top:calc(var(--d)*30);width:calc(var(--d)*325);height:calc(var(--d)*88);overflow:hidden;display:block}
+  .hdr .hlogo img{display:block;width:105.26%;max-width:none;height:auto;margin-left:-2.63%;margin-top:-21.85%}
+  .menu-btn{position:absolute;right:0;top:0;height:100%;width:calc(var(--d)*330);background:none;border:0;color:#fff;cursor:pointer;font-family:"Jost",sans-serif}
+  .menu-btn .mt{position:absolute;right:calc(var(--d)*190);top:50%;transform:translateY(-50%);font-weight:700;font-size:calc(var(--d)*38);letter-spacing:.06em}
+  .menu-btn i{position:absolute;right:calc(var(--d)*64);width:calc(var(--d)*88);height:calc(var(--d)*3.5);background:#fff;transition:transform .3s,top .3s}
+  .menu-btn i:nth-of-type(1){top:calc(var(--d)*54)}
+  .menu-btn i:nth-of-type(2){top:calc(var(--d)*98)}
+  .menu-btn.open i:nth-of-type(1){top:calc(var(--d)*76);transform:rotate(25deg)}
+  .menu-btn.open i:nth-of-type(2){top:calc(var(--d)*76);transform:rotate(-25deg)}
+  .nav{position:fixed;top:calc(var(--d)*148);left:50%;width:100%;max-width:560px;max-height:calc(100vh - var(--d)*148);overflow-y:auto;background:rgba(3,26,46,.97);z-index:290;
+    transform:translate(-50%,-110%);visibility:hidden;transition:transform .35s ease,visibility .35s}
+  .nav.open{transform:translate(-50%,0);visibility:visible}
+  .nav a{display:flex;align-items:baseline;justify-content:space-between;color:#fff;padding:calc(var(--d)*38) calc(var(--d)*64);border-bottom:1px solid rgba(255,255,255,.16)}
+  .nav a b{font-family:"Jost",sans-serif;font-weight:600;font-size:calc(var(--d)*42);letter-spacing:.16em}
+  .nav a small{font-size:calc(var(--d)*26);letter-spacing:.12em;opacity:.75}
+  .nav a:active{background:rgba(255,255,255,.08)}
 
   /* ---------- 斜線ライン(仕切り) ---------- */
   .bar{display:block;width:100%;height:calc(var(--d)*50)}
   .bar svg{width:100%;height:100%;display:block}
-  .bar.flip svg{transform:scaleX(-1)}
+  .bar.r{transform:translateX(calc(var(--d)*20))}
 
   /* ---------- HERO ---------- */
-  .hero{padding-bottom:calc(var(--d)*60)}
   .hero .bar{margin-top:calc(var(--d)*42)}
-  .presents{
-    position:relative;margin-top:calc(var(--d)*100);height:calc(var(--d)*60);
-  }
-  .presents span{
-    position:absolute;left:calc(var(--d)*110);top:calc(var(--d)*0);
-    font-size:calc(var(--d)*40);letter-spacing:.08em;font-weight:400;
-    font-family:"Jost","Noto Sans JP",sans-serif;
-  }
-  .presents::after{ /* 右側ライン */
-    content:"";position:absolute;right:0;top:calc(var(--d)*10);
-    width:calc(var(--d)*545);height:calc(var(--d)*26);
-    background:
-      linear-gradient(#000,#000) right 0 top calc(var(--d)*0)/calc(var(--d)*265) calc(var(--d)*3) no-repeat,
-      linear-gradient(#000,#000) left 0 top 0/calc(var(--d)*280) 100% no-repeat;
-    clip-path:polygon(0 0,100% 0,100% 12%,52% 12%,52% 100%,0 100%,3% 100%);
-  }
-  .presents::after{clip-path:none;background:none;border:0}
-  .presents i{position:absolute;right:0;top:calc(var(--d)*10);width:calc(var(--d)*545);height:calc(var(--d)*26)}
+  .presents{position:relative;margin-top:calc(var(--d)*108);height:calc(var(--d)*60)}
+  .presents span{position:absolute;left:calc(var(--d)*110);top:calc(var(--d)*8);font-size:calc(var(--d)*42);letter-spacing:.08em;font-weight:400;font-family:"Jost","Noto Sans JP",sans-serif}
+  .presents i{position:absolute;right:0;top:calc(var(--d)*10);width:calc(var(--d)*545);height:calc(var(--d)*27)}
   .presents i::before{content:"";position:absolute;left:0;top:0;width:calc(var(--d)*280);height:100%;background:#000;clip-path:polygon(0 0,100% 0,94% 100%,6% 100%)}
   .presents i::after{content:"";position:absolute;left:calc(var(--d)*265);right:0;top:0;height:calc(var(--d)*3);background:#000}
 
-  .logo{
-    width:calc(var(--d)*780);margin:calc(var(--d)*50) auto 0;
-    aspect-ratio:1900/510;
-    overflow:hidden;
-    filter:drop-shadow(0 calc(var(--d)*4) calc(var(--d)*8) rgba(0,0,0,.18));
-  }
+  .logo-wrap{position:relative;margin-top:calc(var(--d)*112);height:calc(var(--d)*172)}
+  .logo{width:calc(var(--d)*640);height:calc(var(--d)*172);margin:0 auto;overflow:hidden;filter:drop-shadow(0 calc(var(--d)*4) calc(var(--d)*8) rgba(0,0,0,.18))}
   .logo img{display:block;width:105.26%;max-width:none;height:auto;margin-left:-2.63%;margin-top:-21.85%}
-  .logo-line{position:relative;height:calc(var(--d)*30);margin-top:calc(var(--d)*80)}
+  .spark{position:absolute;left:0;top:calc(var(--d)*-50);width:100%;height:auto;pointer-events:none}
+  .logo-line{position:relative;height:calc(var(--d)*30);margin-top:calc(var(--d)*120)}
   .logo-line::before{content:"";position:absolute;left:0;top:calc(var(--d)*24);width:calc(var(--d)*230);height:calc(var(--d)*3);background:#000}
   .logo-line::after{content:"";position:absolute;left:calc(var(--d)*218);top:0;width:calc(var(--d)*280);height:calc(var(--d)*27);background:#000;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
 
-  .date{
-    text-align:center;margin-top:calc(var(--d)*110);
-    font-family:"Jost",sans-serif;font-weight:500;line-height:1;
-    font-size:calc(var(--d)*68);letter-spacing:-.01em;
-  }
+  .date{text-align:center;margin-top:calc(var(--d)*90);font-family:"Jost",sans-serif;font-weight:500;line-height:1;font-size:calc(var(--d)*68);letter-spacing:-.01em}
   .date b{font-size:calc(var(--d)*104);font-weight:500}
-  .date small{font-size:calc(var(--d)*46);font-weight:500;letter-spacing:0}
-  .times{
-    margin:calc(var(--d)*52) auto 0;width:calc(var(--d)*600);
-    font-family:"Jost","Noto Sans JP",sans-serif;font-weight:500;
-    font-size:calc(var(--d)*40);line-height:1;
-  }
-  .times div{display:flex;gap:calc(var(--d)*40);margin-bottom:calc(var(--d)*26);white-space:nowrap}
-  .times div span:first-child{font-family:"Noto Sans JP",sans-serif;font-weight:700;width:calc(var(--d)*68)}
+  .date small{font-size:calc(var(--d)*46);font-weight:600;letter-spacing:0;margin-left:calc(var(--d)*4)}
+  .times{margin:calc(var(--d)*52) auto 0;width:calc(var(--d)*680);font-family:"Jost","Noto Sans JP",sans-serif;font-weight:500;font-size:calc(var(--d)*44);line-height:1}
+  .times div{display:flex;gap:calc(var(--d)*40);margin-bottom:calc(var(--d)*34);white-space:nowrap}
+  .times div span:first-child{font-family:"Noto Sans JP",sans-serif;font-weight:700;width:calc(var(--d)*80)}
 
-  .venue{text-align:center;margin-top:calc(var(--d)*80)}
-  .venue h2{font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*56);letter-spacing:.08em}
-  .venue a{display:inline-block;margin-top:calc(var(--d)*20);font-size:calc(var(--d)*38);letter-spacing:.1em;border-top:calc(var(--d)*3) solid #000;padding:calc(var(--d)*10) calc(var(--d)*110) 0}
-  .venue h2 a{border:0;padding:0;margin:0;font-size:inherit;letter-spacing:inherit}
+  /* オーロラ枠(会場・チケット購入) */
+  .venue{width:calc(var(--d)*570);margin:calc(var(--d)*30) auto 0;border:calc(var(--d)*6) solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--aurora) border-box;text-align:center;padding:calc(var(--d)*26) 0 calc(var(--d)*22)}
+  .venue h2{font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*62);letter-spacing:.1em;line-height:1.2}
+  .venue hr{border:0;border-top:calc(var(--d)*2.5) solid #000;width:calc(var(--d)*422);margin:calc(var(--d)*12) auto calc(var(--d)*14)}
+  .venue a.ac{font-size:calc(var(--d)*40);letter-spacing:.1em}
 
-  .tickets{width:calc(var(--d)*820);margin:calc(var(--d)*110) auto 0}
-  .tickets h3{font-family:"Jost",sans-serif;font-weight:500;font-size:calc(var(--d)*44);margin-bottom:calc(var(--d)*6)}
-  .trow{display:grid;grid-template-columns:calc(var(--d)*300) calc(var(--d)*200) calc(var(--d)*190) 1fr;align-items:center;height:calc(var(--d)*58);margin-top:calc(var(--d)*0)}
-  .trow.head{height:calc(var(--d)*52);font-size:calc(var(--d)*26);letter-spacing:.06em}
-  .trow.head span{text-align:center}
-  .trow .n{font-size:calc(var(--d)*25);letter-spacing:.1em}
-  .trow .p{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:500;font-size:calc(var(--d)*33);text-align:center;letter-spacing:.02em}
+  .tickets{width:calc(var(--d)*934);margin:calc(var(--d)*95) 0 0 calc(var(--d)*78)}
+  .tickets h3{font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*64);letter-spacing:.08em;line-height:1.1;margin-bottom:calc(var(--d)*16)}
   .tlist{position:relative}
-  .tlist .plus{position:absolute;left:calc(var(--d)*610);top:calc(var(--d)*100);font-size:calc(var(--d)*44)}
-  .tlist .drink{
-    position:absolute;left:calc(var(--d)*656);top:calc(var(--d)*60);width:calc(var(--d)*126);height:calc(var(--d)*126);
-    border:calc(var(--d)*2) solid #000;display:flex;align-items:center;justify-content:center;
-    font-family:"Jost",sans-serif;font-size:calc(var(--d)*30);gap:calc(var(--d)*4);
-  }
-  .tlist .drink b{font-weight:500;font-size:calc(var(--d)*68)}
-  .tlist .plus{left:calc(var(--d)*712);top:calc(var(--d)*104)}
-  .tlist .drink{left:calc(var(--d)*764)}
-  .trow .n{font-size:calc(var(--d)*24);letter-spacing:.06em;white-space:nowrap}
-  .trow{margin-bottom:calc(var(--d)*0)}
-  .trows{margin-top:calc(var(--d)*4)}
-  .trows .trow:nth-child(n){height:calc(var(--d)*54)}
+  .trow{display:grid;grid-template-columns:calc(var(--d)*380) calc(var(--d)*152) calc(var(--d)*254);align-items:center;height:calc(var(--d)*63)}
+  .trow.head{height:calc(var(--d)*52);font-size:calc(var(--d)*27);letter-spacing:.08em}
+  .trow.head span{text-align:center}
+  .trow .n{font-size:calc(var(--d)*26);letter-spacing:.1em;padding-left:calc(var(--d)*37);white-space:nowrap}
+  .trow .p{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:500;font-size:calc(var(--d)*38);text-align:center;letter-spacing:.02em}
+  .tlist .plus{position:absolute;left:calc(var(--d)*735);top:calc(var(--d)*118);font-size:calc(var(--d)*56);font-weight:400;line-height:1;font-family:"Jost",sans-serif}
+  .tlist .drink{position:absolute;left:calc(var(--d)*790);top:calc(var(--d)*68);width:calc(var(--d)*144);height:calc(var(--d)*144);border:calc(var(--d)*2) solid #000;display:flex;align-items:center;justify-content:center;font-family:"Jost",sans-serif;font-size:calc(var(--d)*34);gap:calc(var(--d)*6)}
+  .tlist .drink b{font-weight:500;font-size:calc(var(--d)*82)}
 
-  .buy{text-align:center;margin-top:calc(var(--d)*100)}
-  .buy .t{font-size:calc(var(--d)*30);font-weight:500;letter-spacing:.06em;display:flex;align-items:baseline;justify-content:center;gap:calc(var(--d)*14)}
-  .buy .t b{font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*52);letter-spacing:0}
-  .buy a.go{display:inline-block;margin-top:calc(var(--d)*40);border-top:calc(var(--d)*3) solid #000;padding:calc(var(--d)*30) calc(var(--d)*80) 0;font-size:calc(var(--d)*36);letter-spacing:.1em}
+  .buy{display:block;width:calc(var(--d)*714);margin:calc(var(--d)*110) auto 0;border:calc(var(--d)*24) solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--aurora) border-box;text-align:center;padding:calc(var(--d)*48) 0 calc(var(--d)*44)}
+  .buy .t{display:flex;align-items:baseline;justify-content:center;gap:calc(var(--d)*18);font-size:calc(var(--d)*40);font-weight:500}
+  .buy .t b{font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*66);letter-spacing:0}
+  .buy hr{border:0;border-top:calc(var(--d)*2.5) solid #000;width:calc(var(--d)*470);margin:calc(var(--d)*26) auto calc(var(--d)*30)}
+  .buy .g{font-size:calc(var(--d)*40);letter-spacing:.12em}
 
-  /* ---------- セクション見出し ---------- */
-  section{position:relative}
-  .sec-title{
-    font-family:"Jost","Noto Sans JP",sans-serif;font-weight:800;
-    font-size:calc(var(--d)*74);letter-spacing:.1em;line-height:1;
-    padding-left:calc(var(--d)*32);margin-top:calc(var(--d)*38);
-  }
-  .sub-title{font-size:calc(var(--d)*34);letter-spacing:.1em;padding-left:calc(var(--d)*120);margin-top:calc(var(--d)*80);font-weight:400}
+  /* ---------- 共通：リンクバー / 見出し ---------- */
+  .linkbar{position:relative;display:block;width:calc(var(--d)*553);height:calc(var(--d)*58);background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;text-align:left}
+  .linkbar span{position:absolute;left:0;bottom:calc(var(--d)*8);width:calc(var(--d)*283);text-align:center;font-size:calc(var(--d)*32);letter-spacing:.16em}
+  .linkbar::before{content:"";position:absolute;left:0;bottom:0;width:calc(var(--d)*290);height:calc(var(--d)*2.5);background:#000}
+  .linkbar::after{content:"";position:absolute;left:calc(var(--d)*283);bottom:0;width:calc(var(--d)*272);height:calc(var(--d)*32);background:#000;clip-path:polygon(4.5% 0,100% 0,95% 100%,0 100%)}
+  .sec-title{font-family:"Noto Sans JP","Jost",sans-serif;font-weight:900;font-size:calc(var(--d)*78);letter-spacing:.12em;line-height:1;padding-left:calc(var(--d)*68);margin-top:calc(var(--d)*60)}
+  .sub-title{font-size:calc(var(--d)*40);letter-spacing:.14em;padding-left:calc(var(--d)*110);margin-top:calc(var(--d)*58);font-weight:700}
 
   /* ---------- X バナー ---------- */
-  .xban{position:relative;height:calc(var(--d)*340);margin-top:calc(var(--d)*120)}
-  .xban .ic{
-    position:absolute;left:calc(var(--d)*207);top:calc(var(--d)*36);width:calc(var(--d)*132);height:calc(var(--d)*132);
-    background:#06223f;overflow:hidden;
-  }
+  .xban{position:relative;height:calc(var(--d)*345);margin-top:calc(var(--d)*100)}
+  .xban .frame{position:absolute;left:calc(var(--d)*105);top:0;width:calc(var(--d)*280);height:calc(var(--d)*322);border-left:calc(var(--d)*3) solid #000;border-top:calc(var(--d)*3) solid #000}
+  .xban .frame::after{content:"";position:absolute;left:0;bottom:0;width:calc(var(--d)*65);height:calc(var(--d)*3);background:#000}
+  .xban .ic{position:absolute;left:calc(var(--d)*144);top:calc(var(--d)*48);width:calc(var(--d)*218);height:calc(var(--d)*218);background:#06223f;overflow:hidden}
   .xban .ic img{width:100%;height:100%;object-fit:cover;display:block}
-  .xban .frame{position:absolute;left:calc(var(--d)*175);top:0;width:calc(var(--d)*180);height:calc(var(--d)*190);border-left:calc(var(--d)*3) solid #000;border-top:calc(var(--d)*3) solid #000;width:calc(var(--d)*165)}
-  .xban .slashes{position:absolute;left:calc(var(--d)*212);top:calc(var(--d)*178);display:flex;gap:calc(var(--d)*6)}
-  .xban .slashes i{width:calc(var(--d)*20);height:calc(var(--d)*18);background:#000;transform:skewX(-30deg)}
-  .xban p{position:absolute;left:calc(var(--d)*405);top:calc(var(--d)*30);font-size:calc(var(--d)*38);letter-spacing:.14em;line-height:1.55;font-weight:400}
-  .xban .btn{position:absolute;left:calc(var(--d)*593);top:calc(var(--d)*296);width:calc(var(--d)*355);padding-left:calc(var(--d)*56);font-size:calc(var(--d)*28);letter-spacing:.16em;height:calc(var(--d)*38)}
-  .xban .btn::before{content:"";position:absolute;left:0;bottom:0;width:100%;height:calc(var(--d)*2);background:#000}
-  .xban .btn::after{content:"";position:absolute;right:0;bottom:0;width:calc(var(--d)*175);height:calc(var(--d)*20);background:#000;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
+  .xban .slashes{position:absolute;left:calc(var(--d)*170);top:calc(var(--d)*304);display:flex;gap:calc(var(--d)*10)}
+  .xban .slashes i{width:calc(var(--d)*32);height:calc(var(--d)*30);background:#000;transform:skewX(-30deg)}
+  .xban p{position:absolute;left:calc(var(--d)*427);top:calc(var(--d)*74);font-size:calc(var(--d)*52);letter-spacing:.12em;line-height:1.5;font-weight:400;white-space:nowrap}
+  .xban .linkbar{position:absolute;left:calc(var(--d)*422);top:calc(var(--d)*285)}
 
   /* ---------- FLYER ---------- */
-  .flyer{margin-top:calc(var(--d)*60);text-align:center}
-  .flyer button{display:block;margin:calc(var(--d)*40) auto 0;width:calc(var(--d)*452);background:none;border:0;cursor:zoom-in;box-shadow:0 calc(var(--d)*10) calc(var(--d)*30) rgba(0,0,0,.18)}
-  .flyer img{width:100%;height:auto}
-  .zoom{display:block;position:relative;width:calc(var(--d)*355);margin:calc(var(--d)*50) calc(var(--d)*140) 0 auto;padding-left:calc(var(--d)*4);height:calc(var(--d)*42);font-size:calc(var(--d)*30);letter-spacing:.16em;text-align:left;background:none;border:0;cursor:pointer;font-family:inherit;color:inherit}
-  .zoom::after{content:"";position:absolute;right:calc(var(--d)*-100);bottom:0;width:calc(var(--d)*175);height:calc(var(--d)*20);background:#000;clip-path:polygon(15% 0,100% 0,100% 100%,0 100%)}
-  .zoom::before{content:"";position:absolute;left:0;bottom:0;width:calc(100% + var(--d)*0);height:calc(var(--d)*2);background:#000}
+  .flyer-img{display:block;width:calc(var(--d)*750);margin:calc(var(--d)*55) auto 0;background:none;border:0;cursor:zoom-in;box-shadow:0 calc(var(--d)*10) calc(var(--d)*30) rgba(0,0,0,.16)}
+  .flyer-img img{width:100%;height:auto}
+  .flyer .linkbar{margin:calc(var(--d)*52) 0 0 calc(var(--d)*422)}
 
   /* ---------- ARTIST カード ---------- */
-  .grid{display:grid;grid-template-columns:1fr 1fr;row-gap:calc(var(--d)*110);margin-top:calc(var(--d)*50);padding:0 calc(var(--d)*0)}
-  .card{position:relative;margin-left:calc(var(--d)*127);height:calc(var(--d)*232);}
-  .grid .card:nth-child(even){margin-left:calc(var(--d)*79)}
-  .card .corner{position:absolute;left:calc(var(--d)*-52);top:calc(var(--d)*-50);width:calc(var(--d)*107);height:calc(var(--d)*110);background:#000;clip-path:polygon(0 0,100% 0,100% 26%,38% 26%,38% 100%,0 100%)}
-  .card .ph{position:absolute;left:0;top:0;width:calc(var(--d)*187);height:calc(var(--d)*178);background:#fff;overflow:hidden}
-  .card .ph img{width:100%;height:100%;object-fit:cover}
-  .card .name{position:absolute;left:calc(var(--d)*203);top:calc(var(--d)*30);width:calc(var(--d)*290);font-weight:900;font-size:calc(var(--d)*37);letter-spacing:.08em;line-height:1.25;word-break:break-all}
-  .card.long .name{font-size:calc(var(--d)*33);letter-spacing:.04em}
-  .xs{position:absolute;left:calc(var(--d)*203);top:calc(var(--d)*112);display:flex;flex-direction:column;gap:calc(var(--d)*10);align-items:flex-start}
-  .xp{
-    display:inline-flex;align-items:center;gap:calc(var(--d)*12);background:#000;color:#fff;
-    height:calc(var(--d)*40);padding:0 calc(var(--d)*30);border-radius:calc(var(--d)*20);
-    font-family:"Jost",sans-serif;font-weight:800;font-size:calc(var(--d)*26);line-height:1;white-space:nowrap;
-    transition:opacity .2s,transform .2s;
-  }
-  .xp:hover{opacity:.75;transform:translateY(-1px)}
-  .xp svg{width:calc(var(--d)*26);height:calc(var(--d)*26);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .grid{display:grid;grid-template-columns:repeat(2,calc(var(--d)*365));column-gap:calc(var(--d)*120);justify-content:center;row-gap:calc(var(--d)*52);margin-top:calc(var(--d)*52)}
+  .card{position:relative;width:calc(var(--d)*365)}
+  .mat{position:relative;width:calc(var(--d)*365);height:calc(var(--d)*363);padding:calc(var(--d)*46);background:var(--panel);box-shadow:0 0 0 calc(var(--d)*1.5) rgba(120,110,90,.18)}
+  .mat .corner{position:absolute;left:calc(var(--d)*-14);top:calc(var(--d)*-15);width:calc(var(--d)*120);height:calc(var(--d)*123);background:#000;clip-path:polygon(0 0,100% 0,100% 25%,25% 25%,25% 100%,0 100%);z-index:2}
+  .ph{position:relative;width:100%;height:100%;background:#fff;overflow:hidden;border:calc(var(--d)*1) solid #e6e1d4}
+  .ph img{width:100%;height:100%;object-fit:cover}
+  .ph.rotcrop img{position:absolute;left:50%;top:50%;width:168.75%;height:auto;max-width:none;object-fit:initial;transform-origin:64.8% 46.5%;transform:translate(-64.8%,-46.5%) rotate(-90deg)}
+  .gtag{position:absolute;left:calc(var(--d)*118);top:calc(var(--d)*6);z-index:3;font-weight:900;font-size:calc(var(--d)*40);letter-spacing:.1em;line-height:1.1;color:#000}
+  .nrow{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--d)*8);margin-top:calc(var(--d)*10);padding:0 calc(var(--d)*20) 0 calc(var(--d)*24);min-height:calc(var(--d)*46)}
+  .name{font-weight:900;font-size:calc(var(--d)*40);letter-spacing:.1em;white-space:nowrap}
+  .long .name{font-size:calc(var(--d)*32);letter-spacing:.04em}
+  .xs{display:flex;gap:calc(var(--d)*10);align-items:center;flex:none}
+  .xp{display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--d)*12);background:#000;color:#fff;height:calc(var(--d)*44);min-width:calc(var(--d)*130);padding:0 calc(var(--d)*26);border-radius:calc(var(--d)*22);font-family:"Jost",sans-serif;font-weight:800;font-size:calc(var(--d)*30);line-height:1;white-space:nowrap;transition:opacity .2s}
+  .xp:hover{opacity:.75}
+  .xp svg{width:calc(var(--d)*28);height:calc(var(--d)*28);fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   .xp small{font-size:calc(var(--d)*22);font-weight:700;font-family:"Noto Sans JP",sans-serif}
-  .card.two .xs{top:calc(var(--d)*108);gap:calc(var(--d)*6)}
-  .card.two .xp{height:calc(var(--d)*36)}
+  .two .nrow{flex-wrap:wrap;padding-right:0}
+  .two .xs{width:100%;justify-content:flex-end;padding-right:calc(var(--d)*0);margin-top:calc(var(--d)*4)}
+  .two .xp{min-width:0;padding:0 calc(var(--d)*20)}
 
-  .mc-grid{margin-top:calc(var(--d)*50)}
+  .mc-sec .grid{margin-top:calc(var(--d)*38)}
 
   /* ---------- TIME TABLE ---------- */
-  .coming{text-align:center;font-family:"Jost",sans-serif;font-size:calc(var(--d)*62);letter-spacing:.14em;font-weight:400;padding:calc(var(--d)*190) 0 calc(var(--d)*230)}
+  .tt-box{width:calc(var(--d)*842);min-height:calc(var(--d)*430);margin:calc(var(--d)*56) auto 0;background:var(--panel);border:calc(var(--d)*2) solid #b7ae9c;border-radius:calc(var(--d)*70);text-align:center;padding-top:calc(var(--d)*62)}
+  .coming{font-family:"Jost",sans-serif;font-size:calc(var(--d)*64);letter-spacing:.14em;font-weight:400}
 
   /* ---------- GOODS ---------- */
-  .goods-title{font-weight:700;font-size:calc(var(--d)*38);letter-spacing:.12em;padding-left:calc(var(--d)*160);margin-top:calc(var(--d)*60)}
-  .goods{display:flex;justify-content:center;gap:calc(var(--d)*93);margin-top:calc(var(--d)*30)}
-  .good{width:calc(var(--d)*198);text-align:center}
-  .good .gp{height:calc(var(--d)*120);background:#fff;border:calc(var(--d)*1.5) solid #333;overflow:hidden}
+  .goods-title{font-weight:900;font-size:calc(var(--d)*42);letter-spacing:.12em;padding-left:calc(var(--d)*125);margin-top:calc(var(--d)*46)}
+  .goods-desc{font-size:calc(var(--d)*29);letter-spacing:.12em;line-height:1.6;padding-left:calc(var(--d)*125);margin-top:calc(var(--d)*14)}
+  .goods{display:grid;grid-template-columns:repeat(2,calc(var(--d)*360));column-gap:calc(var(--d)*140);row-gap:calc(var(--d)*56);justify-content:center;margin-top:calc(var(--d)*36)}
+  .good{width:calc(var(--d)*360)}
+  .good .gp{width:calc(var(--d)*360);height:calc(var(--d)*360);background:#fff;border:calc(var(--d)*3) solid #fff;border-radius:calc(var(--d)*34);overflow:hidden;box-shadow:0 0 0 calc(var(--d)*1.5) rgba(120,110,90,.2)}
   .good .gp img{width:100%;height:100%;object-fit:cover}
-  .good .gl{margin-top:calc(var(--d)*30);border-top:calc(var(--d)*2) solid #000;padding-top:calc(var(--d)*20)}
-  .good .gn{font-weight:700;font-size:calc(var(--d)*26);letter-spacing:.1em;line-height:1.5}
-  .good .gn small{display:block;font-size:calc(var(--d)*22);letter-spacing:.06em;white-space:nowrap;margin-left:calc(var(--d)*-60);margin-right:calc(var(--d)*-60)}
-  .good .gy{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:500;font-size:calc(var(--d)*30);letter-spacing:.1em;margin-top:calc(var(--d)*10)}
-  .good-wide{margin:0}
+  .good .gl{position:relative;margin-top:calc(var(--d)*30);padding-top:calc(var(--d)*34);text-align:center}
+  .good .gl::before{content:"";position:absolute;left:calc(var(--d)*4);top:0;width:calc(var(--d)*152);height:calc(var(--d)*24);border-bottom:calc(var(--d)*2.5) solid #000}
+  .good .gl::after{content:"";position:absolute;left:calc(var(--d)*146);top:0;width:calc(var(--d)*212);height:calc(var(--d)*24);background:#000;clip-path:polygon(7% 0,100% 0,95% 100%,0 100%)}
+  .good .gn{font-weight:900;font-size:calc(var(--d)*38);letter-spacing:.1em;line-height:1.5;white-space:nowrap;margin:0 calc(var(--d)*-40)}
+  .good .gs{font-size:calc(var(--d)*23);letter-spacing:.1em;white-space:nowrap;margin:calc(var(--d)*2) calc(var(--d)*-40) 0}
+  .good .gy{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--d)*52);letter-spacing:.1em;margin-top:calc(var(--d)*14);color:var(--blue)}
 
   /* ---------- ACCESS ---------- */
-  .access{display:flex;gap:calc(var(--d)*55);padding:0 0 0 calc(var(--d)*108);margin-top:calc(var(--d)*65)}
-  .map{width:calc(var(--d)*432);height:calc(var(--d)*326);border-radius:calc(var(--d)*60);background:#fff;border:calc(var(--d)*1.5) solid #333;flex:none;overflow:hidden}
-  .map img{width:100%;height:100%;object-fit:cover}
-  .ainfo{padding-top:calc(var(--d)*12)}
-  .ainfo h3{font-family:"Jost",sans-serif;font-weight:800;font-size:calc(var(--d)*62);letter-spacing:.1em;line-height:1.3}
-  .ainfo hr{border:0;border-top:calc(var(--d)*3) solid #000;width:calc(var(--d)*345);margin:calc(var(--d)*30) 0 calc(var(--d)*26)}
-  .ainfo p{font-size:calc(var(--d)*27);letter-spacing:.1em;white-space:nowrap}
-  .ainfo a.map-link{display:flex;align-items:center;gap:calc(var(--d)*10);margin-top:calc(var(--d)*30);font-size:calc(var(--d)*27);letter-spacing:.1em}
-  .ainfo a.map-link svg{width:calc(var(--d)*30);height:calc(var(--d)*30)}
-  .ainfo .site{display:inline-block;margin-top:calc(var(--d)*18);font-size:calc(var(--d)*25);letter-spacing:.08em;border-bottom:calc(var(--d)*2) solid #000}
+  .access{display:flex;gap:calc(var(--d)*54);padding-left:calc(var(--d)*97);margin-top:calc(var(--d)*65)}
+  .map{width:calc(var(--d)*432);height:calc(var(--d)*410);border-radius:calc(var(--d)*70);background:#fff;border:calc(var(--d)*2) solid #333;flex:none;overflow:hidden}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+  .ainfo{padding-top:calc(var(--d)*60)}
+  .ainfo h3{font-family:"Jost","Noto Sans JP",sans-serif;font-weight:800;font-size:calc(var(--d)*66);letter-spacing:.1em;line-height:1.15}
+  .ainfo hr{border:0;border-top:calc(var(--d)*3) solid #000;width:calc(var(--d)*346);margin:calc(var(--d)*26) 0 calc(var(--d)*24)}
+  .ainfo p{font-size:calc(var(--d)*29);letter-spacing:.08em;white-space:nowrap}
+  .ainfo a.map-link{display:flex;align-items:center;gap:calc(var(--d)*12);margin-top:calc(var(--d)*30);font-size:calc(var(--d)*30);letter-spacing:.1em}
+  .ainfo a.map-link svg{width:calc(var(--d)*32);height:calc(var(--d)*32)}
+
+  /* ---------- INFO ---------- */
+  .info{padding:0 calc(var(--d)*100);margin-top:calc(var(--d)*52)}
+  .info h4{font-weight:900;font-size:calc(var(--d)*37);letter-spacing:.1em;color:var(--blue);margin-top:calc(var(--d)*44)}
+  .info h4:first-child{margin-top:0}
+  .info p{font-size:calc(var(--d)*33);letter-spacing:.1em;line-height:1.55;padding-left:calc(var(--d)*20);margin-top:calc(var(--d)*6);color:#222}
+  .info-title{font-family:"Noto Sans JP",sans-serif;font-weight:900;font-size:calc(var(--d)*68);letter-spacing:.12em;line-height:1.2;padding-left:calc(var(--d)*68);margin-top:calc(var(--d)*66)}
 
   /* ---------- FAQ ---------- */
-  .faq-box{margin:calc(var(--d)*50) calc(var(--d)*108) 0;min-height:calc(var(--d)*738);background:#fff;border:calc(var(--d)*1.5) solid #333;border-radius:calc(var(--d)*70);padding:calc(var(--d)*60) calc(var(--d)*50)}
-  .faq-box .placeholder{color:#aaa;font-size:calc(var(--d)*28);text-align:center;margin-top:calc(var(--d)*280);letter-spacing:.1em}
-  .faq-box details{border-bottom:1px solid #ddd;padding:calc(var(--d)*20) 0}
-  .faq-box summary{cursor:pointer;font-weight:700;font-size:calc(var(--d)*28);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq-box{width:calc(var(--d)*842);min-height:calc(var(--d)*470);margin:calc(var(--d)*50) auto 0;background:var(--panel);border:calc(var(--d)*2) solid #b7ae9c;border-radius:calc(var(--d)*70);padding:calc(var(--d)*40) calc(var(--d)*44);display:flex;flex-direction:column;justify-content:center}
+  .faq-box .coming{text-align:center}
+  .faq-box details{border-bottom:1px solid #e4dfd2;padding:calc(var(--d)*22) 0}
+  .faq-box summary{cursor:pointer;font-weight:700;font-size:calc(var(--d)*30);list-style:none;display:flex;justify-content:space-between;gap:12px}
   .faq-box summary::after{content:"+";font-weight:400}
   .faq-box details[open] summary::after{content:"−"}
-  .faq-box details p{font-size:calc(var(--d)*26);line-height:1.8;margin-top:calc(var(--d)*14);color:#333}
+  .faq-box details p{font-size:calc(var(--d)*28);line-height:1.8;margin-top:calc(var(--d)*14);color:#333}
 
-  footer{text-align:center;font-size:calc(var(--d)*22);letter-spacing:.1em;padding:calc(var(--d)*80) 0 calc(var(--d)*70)}
-  .spacer{height:calc(var(--d)*100)}
+  footer{text-align:center;font-size:calc(var(--d)*22);letter-spacing:.1em;padding:calc(var(--d)*90) 0 calc(var(--d)*80)}
 
   /* ---------- フライヤー拡大 ---------- */
-  .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:16px;cursor:zoom-out}
+  .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:400;padding:16px;cursor:zoom-out}
   .lb.on{display:flex}
   .lb img{max-height:94vh;max-width:96vw;object-fit:contain}
 
-  /* ---------- ★ キラン ---------- */
+  /* ---------- ★ キラン(オーロラカラー) ---------- */
   #stars{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
-  .star{position:absolute;opacity:0;transform:scale(0) rotate(0deg);
-    filter:drop-shadow(0 0 4px rgba(255,255,255,1)) drop-shadow(0 0 2px rgba(140,115,60,.55));}
-  .star i{display:block;width:100%;height:100%;background:#fff;
+  .star{position:absolute;opacity:0;transform:scale(0);filter:drop-shadow(0 0 3px rgba(90,130,255,.55))}
+  .star i{display:block;width:100%;height:100%;background:linear-gradient(var(--ang,135deg),#0a4fd0 0%,#00c8a8 48%,#8b5cff 100%);
     clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
   .star.kira{animation:kira 1.5s ease-in-out forwards}
   @keyframes kira{
@@ -239,7 +219,6 @@
 </head>
 <body>
 
-<!-- 斜線ライン 部品 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="stripe" viewBox="0 0 1080 50" preserveAspectRatio="none">
@@ -249,20 +228,50 @@
       <polygon points="925,0 962,0 937,50 900,50" fill="#000"/>
       <polygon points="1001,0 1038,0 1013,50 976,50" fill="#000"/>
     </symbol>
+    <symbol id="sparkle" viewBox="-20 -20 40 40">
+      <path d="M0,-20 C1.5,-6 6,-1.5 20,0 C6,1.5 1.5,6 0,20 C-1.5,6 -6,1.5 -20,0 C-6,-1.5 -1.5,-6 0,-20Z" fill="#000"/>
+    </symbol>
   </defs>
 </svg>
 
 <div id="stars" aria-hidden="true"></div>
 
+<!-- ===== 固定ヘッダー ===== -->
+<header class="hdr">
+  <a class="hlogo" href="#top" aria-label="ページ先頭へ"><img src="logo.png" alt="ステラランデヴー"></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav">
+    <span class="mt">MENU</span><i></i><i></i>
+  </button>
+</header>
+<nav class="nav" id="nav" aria-label="メニュー">
+  <a href="#ticket"><b>TICKET</b><small>チケット</small></a>
+  <a href="#flyer"><b>FLYER</b><small>フライヤー</small></a>
+  <a href="#artist"><b>ARTIST</b><small>出演アーティスト</small></a>
+  <a href="#mc"><b>MC</b><small>MC</small></a>
+  <a href="#timetable"><b>TIME TABLE</b><small>タイムテーブル</small></a>
+  <a href="#goods"><b>GOODS</b><small>グッズ</small></a>
+  <a href="#access"><b>ACCESS</b><small>アクセス</small></a>
+  <a href="#info"><b>INFO</b><small>当日お越しいただく方へ</small></a>
+  <a href="#faq"><b>FAQ</b><small>よくある質問</small></a>
+</nav>
+
 <div class="wrap">
 
-  <!-- ===== HERO ===== -->
-  <header class="hero" id="top">
-    <span class="bar"><svg><use href="#stripe"/></svg></span>
+  <!-- ===== 1. HERO ===== -->
+  <div class="hero" id="top">
+    <span class="bar r"><svg><use href="#stripe"/></svg></span>
 
     <div class="presents"><span>RAY Presents</span><i></i></div>
 
-    <h1 class="logo"><img src="logo.png" alt="ステラランデヴー ANIME×GAME=SONGS"></h1>
+    <div class="logo-wrap">
+      <h1 class="logo"><img src="logo.png" alt="ステラランデヴー ANIME×GAME=SONGS"></h1>
+      <svg class="spark" viewBox="0 0 1080 310" aria-hidden="true">
+        <line x1="52" y1="115" x2="235" y2="17" stroke="#000" stroke-width="2.5"/>
+        <use href="#sparkle" x="16" y="110" width="40" height="40"/>
+        <line x1="838" y1="265" x2="1080" y2="135" stroke="#000" stroke-width="2.5"/>
+        <use href="#sparkle" x="802" y="255" width="40" height="40"/>
+      </svg>
+    </div>
 
     <div class="logo-line"></div>
 
@@ -275,170 +284,201 @@
 
     <div class="venue">
       <h2><a href="https://shibuya-fows.jp/" target="_blank" rel="noopener">SHIBUYA FOWS</a></h2>
-      <a href="#access">access→</a>
+      <hr>
+      <a class="ac" href="#access">access→</a>
     </div>
 
-    <div class="tickets">
+    <div class="tickets" id="ticket">
       <h3>TICKETS</h3>
       <div class="tlist">
-        <div class="trow head"><span></span><span>各部</span><span>1部2部通し</span><span></span></div>
-        <div class="trows">
-          <div class="trow"><span class="n">前方エリア確約チケット</span><span class="p">￥6,900</span><span class="p">￥11,900</span><span></span></div>
-          <div class="trow"><span class="n">一般前売りチケット</span><span class="p">￥3,900</span><span class="p">￥6,900</span><span></span></div>
-          <div class="trow"><span class="n">当日チケット</span><span class="p">￥5,000</span><span class="p">￥9,000</span><span></span></div>
-        </div>
+        <div class="trow head"><span></span><span>各部</span><span>1部2部通し</span></div>
+        <div class="trow"><span class="n">前方エリア確約チケット</span><span class="p">￥6,900</span><span class="p">￥11,900</span></div>
+        <div class="trow"><span class="n">一般前売りチケット</span><span class="p">￥3,900</span><span class="p">￥6,900</span></div>
+        <div class="trow"><span class="n">当日チケット</span><span class="p">￥5,000</span><span class="p">￥9,000</span></div>
         <span class="plus">+</span>
         <div class="drink"><b>1</b>Drink</div>
       </div>
     </div>
 
-    <div class="buy">
+    <!-- ===== 2. LivePocket / X ===== -->
+    <a class="buy" id="buy" href="https://livepocket.jp/e/stellar-rendezvous3" target="_blank" rel="noopener">
       <div class="t"><b>LivePocket</b>にて販売中</div>
-      <a class="go" href="https://livepocket.jp/e/stellar-rendezvous3" target="_blank" rel="noopener">購入はこちらから→</a>
-    </div>
-  </header>
+      <hr>
+      <div class="g">購入はこちらから→</div>
+    </a>
+  </div>
 
-  <!-- ===== X ===== -->
   <section class="xban">
     <div class="frame"></div>
     <div class="ic"><img src="x-icon.png" alt="ステラランデヴー公式X"></div>
     <div class="slashes"><i></i><i></i><i></i></div>
     <p>最新情報は<br>Live公式Xをチェック！</p>
-    <a class="btn" href="https://x.com/Stellar_R_429" target="_blank" rel="noopener">Xを見る</a>
+    <a class="linkbar" href="https://x.com/Stellar_R_429" target="_blank" rel="noopener"><span>Xを見る</span></a>
   </section>
 
-  <span class="bar" style="margin-top:calc(var(--d)*0)"><svg><use href="#stripe"/></svg></span>
+  <span class="bar" style="margin-top:calc(var(--d)*132)"><svg><use href="#stripe"/></svg></span>
 
   <!-- ===== FLYER ===== -->
   <section id="flyer" class="flyer">
-    <h2 class="sec-title" style="text-align:left">FLYER</h2>
-    <button type="button" id="flyerBtn" aria-label="フライヤーを拡大"><img src="flyer.png" alt="ステラランデヴー 公式フライヤー"></button>
-    <button type="button" class="zoom" id="zoomBtn">拡大して見る</button>
+    <h2 class="sec-title">FLYER</h2>
+    <button type="button" class="flyer-img" id="flyerBtn" aria-label="フライヤーを拡大"><img src="flyer_2.jpg" alt="ステラランデヴー 公式フライヤー"></button>
+    <button type="button" class="linkbar" id="zoomBtn"><span>拡大して見る</span></button>
   </section>
 
   <!-- ===== ARTIST ===== -->
   <section id="artist">
-    <h2 class="sec-title" style="margin-top:calc(var(--d)*110)">ARTIST</h2>
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*96)">ARTIST</h2>
     <p class="sub-title">1部　出演アーティスト</p>
     <div class="grid" id="grid1"></div>
-    <p class="sub-title" style="margin-top:calc(var(--d)*110)">2部　出演アーティスト</p>
+    <p class="sub-title" style="margin-top:calc(var(--d)*118)">2部　出演アーティスト</p>
     <div class="grid" id="grid2"></div>
   </section>
 
   <!-- ===== MC ===== -->
-  <section id="mc">
-    <h2 class="sec-title" style="margin-top:calc(var(--d)*120)">MC</h2>
-    <div class="grid mc-grid" id="gridMc"></div>
+  <section id="mc" class="mc-sec">
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*62)">MC</h2>
+    <div class="grid" id="gridMc"></div>
   </section>
 
-  <span class="bar" style="margin-top:calc(var(--d)*120)"><svg><use href="#stripe"/></svg></span>
+  <span class="bar" style="margin-top:calc(var(--d)*150)"><svg><use href="#stripe"/></svg></span>
 
-  <!-- ===== TIME TABLE ===== -->
+  <!-- ===== 5. TIME TABLE ===== -->
   <section id="timetable">
-    <h2 class="sec-title" style="margin-top:calc(var(--d)*60)">TIME TABLE</h2>
-    <p class="coming">Coming Soon</p>
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*95)">TIME TABLE</h2>
+    <div class="tt-box" id="ttBox"><p class="coming">Coming Soon</p></div>
   </section>
 
-  <!-- ===== GOODS ===== -->
+  <span class="bar" style="margin-top:calc(var(--d)*110)"><svg><use href="#stripe"/></svg></span>
+
+  <!-- ===== 6. GOODS ===== -->
   <section id="goods">
-    <h2 class="sec-title en" style="font-weight:800;margin-top:calc(var(--d)*30)">Goods</h2>
-    <p class="goods-title">ステラランデヴー　オリジナルグッズ</p>
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*72)">GOODS</h2>
+    <p class="goods-title">ライブ公式グッズ</p>
+    <p class="goods-desc">ステラランデヴー公式グッズを販売しております<br>ライブにお越しの記念にぜひお求めください</p>
     <div class="goods" id="goodsRow"></div>
   </section>
 
-  <div class="spacer"></div>
-  <span class="bar"><svg><use href="#stripe"/></svg></span>
+  <span class="bar" style="margin-top:calc(var(--d)*90)"><svg><use href="#stripe"/></svg></span>
 
-  <!-- ===== ACCESS ===== -->
+  <!-- ===== 7. ACCESS ===== -->
   <section id="access">
-    <h2 class="sec-title" style="margin-top:calc(var(--d)*60)">Access</h2>
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*70)">ACCESS</h2>
     <div class="access">
-      <div class="map" id="mapImg"><!-- 地図画像: <img src="map.png" alt="地図"> --></div>
+      <div class="map">
+        <!-- Googleマップ埋め込み。完全一致の地図にしたい場合は、Googleマップの「共有」→「地図を埋め込む」のsrcに差し替えてください -->
+        <iframe title="SHIBUYA FOWS の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=SHIBUYA+FOWS&hl=ja&z=16&output=embed"></iframe>
+      </div>
       <div class="ainfo">
         <h3><a href="https://shibuya-fows.jp/" target="_blank" rel="noopener">SHIBUYA<br>FOWS</a></h3>
         <hr>
         <p>渋谷駅ハチ公口より徒歩6分</p>
         <a class="map-link" href="https://maps.app.goo.gl/tRFZuBagfWwMQgLdA" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="#0b2239"/><circle cx="12" cy="9" r="2.8" fill="#d9d1bd"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z" fill="#0b2239"/><circle cx="12" cy="9" r="2.8" fill="#f5f1e8"/></svg>
           詳細マップ
         </a>
-        <a class="site" href="https://shibuya-fows.jp/" target="_blank" rel="noopener">SHIBUYA FOWS 公式サイト ↗</a>
       </div>
     </div>
   </section>
 
-  <span class="bar" style="margin-top:calc(var(--d)*85)"><svg><use href="#stripe"/></svg></span>
+  <span class="bar r" style="margin-top:calc(var(--d)*130)"><svg><use href="#stripe"/></svg></span>
 
-  <!-- ===== FAQ ===== -->
-  <section id="faq">
-    <h2 class="sec-title" style="margin-top:calc(var(--d)*60);padding-left:calc(var(--d)*50)">FAQ</h2>
-    <div class="faq-box" id="faqBox">
-      <p class="placeholder">FAQ 準備中</p>
+  <!-- ===== 8. INFO / FAQ ===== -->
+  <section id="info">
+    <h2 class="info-title">当日お越しいただく方へ</h2>
+    <div class="info">
+      <h4>【服装・髪型について】</h4>
+      <p>けが防止の為、ヒールのある靴や過度な厚底靴はご遠慮ください。また後方のお客様の視界を遮るような高さやボリュームのある髪型、大きめの髪飾りの着用はご遠慮ください。</p>
+      <h4>【飲食物のお持ち込み禁止】</h4>
+      <p>館内への飲食物のお持ち込みは固くお断りいたします。お食事等で外に出た場合の再入場は、入場時にお渡しするチケットをご提示ください。<br>また、再入場時は1ドリンク代をお支払いください。</p>
+      <h4>【貴重品・手荷物の管理】</h4>
+      <p>貴重品や手荷物はお客様ご自身での管理をお願いいたします。盗難・紛失の責任は負いかねます。</p>
     </div>
+  </section>
+
+  <section id="faq">
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*110)">FAQ</h2>
+    <div class="faq-box" id="faqBox"><p class="coming">Coming Soon</p></div>
   </section>
 
   <footer>© 2027 Stellar Rendezvous All Rights Reserved.</footer>
 </div>
 
-<div class="lb" id="lb"><img src="flyer.png" alt="フライヤー拡大"></div>
+<div class="lb" id="lb"><img src="flyer_2.jpg" alt="フライヤー拡大"></div>
 
 <script>
 /* =========================================================
-   ▼ 編集用データ ── 画像ができたら img にファイル名を入れるだけ
+   ▼ 編集用データ ── 写真・グッズ画像は img にファイル名を入れるだけ
+   pos = 写真の見せたい位置(object-position)
    ========================================================= */
 const X = h => `https://x.com/${h}`;
 
 const PART1 = [
-  {name:"いっとぅ",   x:[{h:"ittwodayo"}],  img:""},
-  {name:"ゆの",       x:[{h:"yuno12212"}],  img:""},
-  {name:"ともくん",   x:[{h:"newtype721"}], img:""},
-  {name:"夕焼け小町", x:[{h:"yukoma531"}],  img:""},
-  {name:"ichigo",     x:[{h:"15_sp_"}],     img:""},
-  {name:"skip_A",     x:[{h:"skip_A_official"}], img:""},
+  {name:"いっとぅ",   x:[{h:"ittwodayo"}],  img:"ittwo.png"},
+  {name:"ゆの",       x:[{h:"yuno12212"}],  img:"yuno.png"},
+  {name:"ともくん",   x:[{h:"newtype721"}], img:"tomokun.png"},
+  {name:"夕焼け小町", x:[{h:"yukoma531"}],  img:"yukoma.png"},
+  {name:"ichigo",     x:[{h:"15_sp_"}],     img:"ichigo.png"},
+  {name:"skip_A",     x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
 ];
 const PART2 = [
-  {name:"こけもあ",       x:[{h:"kokemoa_0311"}], img:""},
-  {name:"NY4BUNNY!!",     x:[{h:"_muuru_",l:"むーる"},{h:"chococo0929",l:"兎味ちょこ"}], img:"", long:true},
-  {name:"白杇 / シオ",    x:[{h:"seasoning40"}], img:"", long:true},
-  {name:"SeKiA!Ꙭ꙳",       x:[{h:"LiSA_SEKiA"}],  img:"", long:true},
-  {name:"RAY",            x:[{h:"ray_aurora_"}], img:""},
-  {name:"skip_A",         x:[{h:"skip_A_official"}], img:""},
+  {name:"こけもあ",    x:[{h:"kokemoa_0311"}], img:"kokemoa.png"},
+  {name:"NY4BUNNY!!",  x:[{h:"_muuru_",l:"むーる"},{h:"chococo0929",l:"兎味ちょこ"}], img:"ny4bunny.png", long:true},
+  {name:"白杇 / シオ", x:[{h:"seasoning40"}], img:"shio.png", long:true},
+  {name:"SeKiA!Ꙭ꙳",   x:[{h:"LiSA_SEKiA"}],  img:"sekia.png", long:true},
+  {name:"RAY",         x:[{h:"ray_aurora_"}], img:"ray.png"},
+  {name:"skip_A",      x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
 ];
 const MC = [
-  {name:"あこまる",   x:[{h:"akomaru_kikaku"}], img:""},
-  {name:"のぶとぅけ", x:[{h:"twuke_r0402"}],    img:"", long:true},
+  {name:"あこまる",   x:[{h:"akomaru_kikaku"}], img:"akomaru.jpg"},
+  {name:"のぶとぅけ", x:[{h:"twuke_r0402"}],    img:"nobutouke.png", long:true},
 ];
+/* グッズ画像: ファイルをアップロードして、ファイル名を img に入れてください(未アップロードの間は白いBOXになります) */
 const GOODS = [
-  {name:"アクリルキーホルダー",              sub:"",                           price:"￥1,500", img:""},
-  {name:"キャンディー型<br>アクリルキーホルダー", sub:"",                      price:"￥1,000", img:""},
-  {name:"PVCバンド",                         sub:"黒・オーロラ・ブルー・ピンク", price:"￥1,000", img:""},
+  {name:"PVCリストバンド", sub:"ブルー・ピンク・オーロラ・黒", price:"￥1,000", img:"goods-pvc.png"},
+  {name:"キャンディー型<br>アクリルキーホルダー", sub:"", price:"￥1,000", img:"goods-candy.png"},
+  {name:"アクリルキーホルダー", sub:"", price:"￥1,500", img:"goods-acrylic.png"},
+  {name:"タオルハンカチ", sub:"(9.5cm x 9.5cm)", price:"￥1,000", img:"goods-towel.png"},
+  {name:"ステッカー", sub:"オーロラ・ネイビー", price:"￥500", img:"goods-sticker.png"},
 ];
 /* FAQ: 準備ができたらここに追加すると自動で表示されます */
 const FAQ = [
   // {q:"オールスタンディングですか？", a:"はい、オールスタンディングです。"},
 ];
+/* タイムテーブル: 決まったらここに入れると自動で表示されます  例) {t:"11:20", s:"1部 START"} */
+const TIMETABLE = [];
 
 /* =========================================================
    描画
    ========================================================= */
 const linkSvg = '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></svg>';
+const IMG = (src,alt,style="") => src ? `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" ${style?`style="${style}"`:""} onerror="this.remove()">` : "";
+
 function card(a){
   const two = a.x.length>1;
   const pills = a.x.map(p=>
-    `<a class="xp" href="${X(p.h)}" target="_blank" rel="noopener" aria-label="${a.name} X">X${p.l?`<small>${p.l}</small>`:""}${p.l?"":linkSvg}</a>`).join("");
-  const ph = a.img ? `<img src="${a.img}" alt="${a.name}">` : "";
-  return `<div class="card${a.long?" long":""}${two?" two":""}"><div class="corner"></div><div class="ph">${ph}</div><div class="name">${a.name}</div><div class="xs">${pills}</div></div>`;
+    `<a class="xp" href="${X(p.h)}" target="_blank" rel="noopener" aria-label="${a.name} X">X${p.l?`<small>${p.l}</small>`:linkSvg}</a>`).join("");
+  const posStyle = (!a.rot && a.pos) ? `object-position:${a.pos}` : "";
+  return `<div class="card${a.long?" long":""}${two?" two":""}">
+    <div class="mat"><i class="corner"></i>${a.guest?'<span class="gtag">GUEST</span>':""}
+      <div class="ph${a.rot?" rotcrop":""}">${IMG(a.img,a.name,posStyle)}</div></div>
+    <div class="nrow"><span class="name">${a.name}</span><div class="xs">${pills}</div></div></div>`;
 }
 document.getElementById("grid1").innerHTML  = PART1.map(card).join("");
 document.getElementById("grid2").innerHTML  = PART2.map(card).join("");
 document.getElementById("gridMc").innerHTML = MC.map(card).join("");
 
 document.getElementById("goodsRow").innerHTML = GOODS.map(g=>`
-  <div class="good"><div class="gp">${g.img?`<img src="${g.img}" alt="">`:""}</div>
-  <div class="gl"><div class="gn">${g.name}${g.sub?`<small>${g.sub}</small>`:""}</div><div class="gy">${g.price}</div></div></div>`).join("");
+  <div class="good"><div class="gp">${IMG(g.img,g.name.replace(/<br>/g,""))}</div>
+  <div class="gl"><div class="gn">${g.name}</div>${g.sub?`<div class="gs">${g.sub}</div>`:""}<div class="gy">${g.price}</div></div></div>`).join("");
 
 if(FAQ.length){
+  document.getElementById("faqBox").style.justifyContent="flex-start";
   document.getElementById("faqBox").innerHTML = FAQ.map(f=>`<details><summary>${f.q}</summary><p>${f.a}</p></details>`).join("");
+}
+if(TIMETABLE.length){
+  document.getElementById("ttBox").innerHTML = '<div style="text-align:left;padding:0 calc(var(--d)*60)">' +
+    TIMETABLE.map(r=>`<p style="font-size:calc(var(--d)*34);line-height:2;letter-spacing:.08em"><b style="font-family:Jost,sans-serif;margin-right:1em">${r.t}</b>${r.s}</p>`).join("") + '</div>';
 }
 
 /* フライヤー拡大 */
@@ -446,15 +486,23 @@ const lb = document.getElementById("lb");
 ["flyerBtn","zoomBtn"].forEach(id=>document.getElementById(id).addEventListener("click",()=>lb.classList.add("on")));
 lb.addEventListener("click",()=>lb.classList.remove("on"));
 
+/* メニュー開閉 */
+const mbtn = document.getElementById("menuBtn"), nav = document.getElementById("nav");
+function setMenu(open){
+  mbtn.classList.toggle("open",open); nav.classList.toggle("open",open);
+  mbtn.setAttribute("aria-expanded",open); mbtn.setAttribute("aria-label",open?"メニューを閉じる":"メニューを開く");
+}
+mbtn.addEventListener("click",()=>setMenu(!nav.classList.contains("open")));
+nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
+
 /* =========================================================
-   ★ 11個の白い星がランダムにキラン
+   ★ 11個の星がランダムにキラン(オーロラカラー・回転なし)
    ========================================================= */
 (function(){
   const COUNT = 11;
   const box = document.getElementById("stars");
   const rnd = (a,b)=>a+Math.random()*(b-a);
-
-  // 画面を11分割気味に散らす(偏りを防ぐ)
   const slots = [];
   const cols = 3, rows = 4;
   for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) slots.push([c,r]);
@@ -462,17 +510,16 @@ lb.addEventListener("click",()=>lb.classList.remove("on"));
 
   function place(el, slot){
     const [c,r] = slot;
-    const x = (c + rnd(.1,.9)) / cols * 100;
-    const y = (r + rnd(.1,.9)) / rows * 100;
+    el.style.left = ((c + rnd(.1,.9)) / cols * 100) + "%";
+    el.style.top  = ((r + rnd(.1,.9)) / rows * 100) + "%";
     const s = rnd(8,19);
-    el.style.left = x + "%";
-    el.style.top  = y + "%";
     el.style.width = el.style.height = s + "px";
+    el.firstChild.style.setProperty("--ang", ((Math.random()*360)|0) + "deg");
   }
   function twinkle(el, slot){
     place(el, slot);
     el.classList.remove("kira");
-    void el.offsetWidth;            // アニメ再始動
+    void el.offsetWidth;
     el.classList.add("kira");
   }
   function loop(el, slot){
@@ -484,7 +531,7 @@ lb.addEventListener("click",()=>lb.classList.remove("on"));
     el.className = "star";
     el.innerHTML = "<i></i>";
     box.appendChild(el);
-    setTimeout(()=>loop(el, slots[i % slots.length]), rnd(0,4500)); // 開始タイミングもバラバラに
+    setTimeout(()=>loop(el, slots[i % slots.length]), rnd(0,4500));
   }
 })();
 </script>
