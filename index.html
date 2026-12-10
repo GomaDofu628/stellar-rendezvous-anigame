@@ -7,7 +7,7 @@
 <meta name="description" content="RAY Presents ステラランデヴー ～ANIME×GAME=SONGS～ 2027.1.17 SUN 渋谷FOWS">
 <meta property="og:title" content="ステラランデヴー ANIME×GAME=SONGS">
 <meta property="og:description" content="2027.1.17 SUN 渋谷FOWS / 1部 11:20 START・2部 17:50 START">
-<meta property="og:image" content="flyer_2.jpg">
+<meta property="og:image" content="flyer.png">
 <link rel="icon" type="image/png" href="x-icon.png">
 <link rel="apple-touch-icon" href="x-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,6 +121,13 @@
   .xban p{position:absolute;left:calc(var(--d)*427);top:calc(var(--d)*74);font-size:calc(var(--d)*52);letter-spacing:.12em;line-height:1.5;font-weight:400;white-space:nowrap}
   .xban .linkbar{position:absolute;left:calc(var(--d)*422);top:calc(var(--d)*285)}
 
+  /* ---------- NEWS ---------- */
+  .news-list{width:calc(var(--d)*842);margin:calc(var(--d)*44) auto 0}
+  .news-item{padding:calc(var(--d)*26) calc(var(--d)*10);border-bottom:calc(var(--d)*2) solid #d9d2c0}
+  .news-item:first-child{border-top:calc(var(--d)*2) solid #d9d2c0}
+  .news-item time{display:block;font-family:"Jost",sans-serif;font-weight:700;font-size:calc(var(--d)*30);letter-spacing:.12em;color:var(--blue)}
+  .news-item p{font-size:calc(var(--d)*33);letter-spacing:.08em;line-height:1.6;margin-top:calc(var(--d)*8);color:#222}
+
   /* ---------- FLYER ---------- */
   .flyer-img{display:block;width:calc(var(--d)*750);margin:calc(var(--d)*55) auto 0;background:none;border:0;cursor:zoom-in;box-shadow:0 calc(var(--d)*10) calc(var(--d)*30) rgba(0,0,0,.16)}
   .flyer-img img{width:100%;height:auto}
@@ -150,7 +157,7 @@
   .mc-sec .grid{margin-top:calc(var(--d)*38)}
 
   /* ---------- TIME TABLE ---------- */
-  .tt-box{width:calc(var(--d)*842);min-height:calc(var(--d)*430);margin:calc(var(--d)*56) auto 0;background:var(--panel);border:calc(var(--d)*2) solid #b7ae9c;border-radius:calc(var(--d)*70);text-align:center;padding-top:calc(var(--d)*62)}
+  .tt-box{width:calc(var(--d)*842);min-height:calc(var(--d)*430);margin:calc(var(--d)*56) auto 0;background:var(--panel);border:calc(var(--d)*2) solid #b7ae9c;border-radius:calc(var(--d)*70);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
   .coming{font-family:"Jost",sans-serif;font-size:calc(var(--d)*64);letter-spacing:.14em;font-weight:400}
 
   /* ---------- GOODS ---------- */
@@ -316,12 +323,20 @@
     <a class="linkbar" href="https://x.com/Stellar_R_429" target="_blank" rel="noopener"><span>Xを見る</span></a>
   </section>
 
-  <span class="bar" style="margin-top:calc(var(--d)*132)"><svg><use href="#stripe"/></svg></span>
+  <!-- ===== NEWS ===== -->
+  <section id="news" class="news">
+    <h2 class="sec-title" style="margin-top:calc(var(--d)*70)">NEWS</h2>
+    <div class="news-list">
+      <div class="news-item"><time datetime="2026-12-10">2026.12.10</time><p>ステラランデヴー 公式ホームページを開設しました。</p></div>
+    </div>
+  </section>
+
+  <span class="bar" style="margin-top:calc(var(--d)*110)"><svg><use href="#stripe"/></svg></span>
 
   <!-- ===== FLYER ===== -->
   <section id="flyer" class="flyer">
     <h2 class="sec-title">FLYER</h2>
-    <button type="button" class="flyer-img" id="flyerBtn" aria-label="フライヤーを拡大"><img src="flyer_2.jpg" alt="ステラランデヴー 公式フライヤー"></button>
+    <button type="button" class="flyer-img" id="flyerBtn" aria-label="フライヤーを拡大"><img src="flyer.png" alt="ステラランデヴー 公式フライヤー"></button>
     <button type="button" class="linkbar" id="zoomBtn"><span>拡大して見る</span></button>
   </section>
 
@@ -404,7 +419,7 @@
   <footer>© 2027 Stellar Rendezvous All Rights Reserved.</footer>
 </div>
 
-<div class="lb" id="lb"><img src="flyer_2.jpg" alt="フライヤー拡大"></div>
+<div class="lb" id="lb"><img src="flyer.png" alt="フライヤー拡大"></div>
 
 <script>
 /* =========================================================
@@ -419,15 +434,15 @@ const PART1 = [
   {name:"ともくん",   x:[{h:"newtype721"}], img:"tomokun.png"},
   {name:"夕焼け小町", x:[{h:"yukoma531"}],  img:"yukoma.png"},
   {name:"ichigo",     x:[{h:"15_sp_"}],     img:"ichigo.png"},
-  {name:"skip_A",     x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
+  {name:"skip-A",     x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
 ];
 const PART2 = [
   {name:"こけもあ",    x:[{h:"kokemoa_0311"}], img:"kokemoa.png"},
-  {name:"NY4BUNNY!!",  x:[{h:"_muuru_",l:"むーる"},{h:"chococo0929",l:"兎味ちょこ"}], img:"ny4bunny.png", long:true},
+  {name:"NY4BUNNY!!",  x:[{h:"chococo0929",l:"兎味ちょこ"},{h:"_muuru_",l:"むーる"}], img:"ny4bunny.png", long:true},
   {name:"白杇 / シオ", x:[{h:"seasoning40"}], img:"shio.png", long:true},
   {name:"SeKiA!Ꙭ꙳",   x:[{h:"LiSA_SEKiA"}],  img:"sekia.png", long:true},
   {name:"RAY",         x:[{h:"ray_aurora_"}], img:"ray.png"},
-  {name:"skip_A",      x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
+  {name:"skip-A",      x:[{h:"skip_A_official"}], img:"skip_a.png", guest:true},
 ];
 const MC = [
   {name:"あこまる",   x:[{h:"akomaru_kikaku"}], img:"akomaru.jpg"},
