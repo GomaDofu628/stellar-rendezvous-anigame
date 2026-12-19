@@ -170,7 +170,8 @@
   .good .gp.soon{position:relative;border:calc(var(--d)*2) solid #222;box-shadow:none;display:flex;justify-content:center;padding-top:calc(var(--d)*110)}
   .good .gp.soon span{font-family:"Jost",sans-serif;font-size:calc(var(--d)*48);letter-spacing:.14em;line-height:1.4;text-align:center}
   .good .gp.soon .crown{position:absolute;left:calc(var(--d)*26);top:calc(var(--d)*26);width:calc(var(--d)*84);height:auto}
-  #artistGoodsRow{margin-top:calc(var(--d)*40)}
+  .goods-lineup{display:block;width:calc(var(--d)*842);margin:calc(var(--d)*40) auto 0;padding:0;background:none;border:0;cursor:zoom-in;box-shadow:0 calc(var(--d)*10) calc(var(--d)*30) rgba(0,0,0,.16)}
+  .goods-lineup img{width:100%;height:auto;display:block}
   .good .gl{position:relative;margin-top:calc(var(--d)*30);padding-top:calc(var(--d)*34);text-align:center}
   .good .gl::before{content:"";position:absolute;left:calc(var(--d)*4);top:0;width:calc(var(--d)*152);height:calc(var(--d)*24);border-bottom:calc(var(--d)*2.5) solid #000}
   .good .gl::after{content:"";position:absolute;left:calc(var(--d)*146);top:0;width:calc(var(--d)*212);height:calc(var(--d)*24);background:#000;clip-path:polygon(7% 0,100% 0,95% 100%,0 100%)}
@@ -376,8 +377,9 @@
     <p class="goods-desc">ステラランデヴー公式グッズを販売しております<br>ライブにお越しの記念にぜひお求めください</p>
     <div class="goods" id="goodsRow"></div>
     <p class="goods-title" style="margin-top:calc(var(--d)*90)">公式アーティストグッズ</p>
-    <p class="goods-desc">ここだけの公式デザイン！各アーティストグッズを販売します<br>詳細は後日発表！お楽しみに！</p>
-    <div class="goods" id="artistGoodsRow"></div>
+    <p class="goods-desc">ここだけの公式デザインで各アーティストグッズを販売します。<br>開場から終了時間まで常設販売をしております。<br>お越しの方は是非お買い求めください！</p>
+    <button type="button" class="goods-lineup" id="goodsLineupBtn" aria-label="グッズ画像を拡大"><img src="OriginalGoods_lineup.png" alt="現地販売商品ラインナップ" loading="lazy"></button>
+    <button type="button" class="linkbar" id="goodsZoomBtn" style="margin:calc(var(--d)*44) 0 0 calc(var(--d)*422)"><span>拡大して見る</span></button>
   </section>
 
   <span class="bar" style="margin-top:calc(var(--d)*90)"><svg><use href="#stripe"/></svg></span>
@@ -389,7 +391,7 @@
       <div class="map">
         <!-- Googleマップ埋め込み。完全一致の地図にしたい場合は、Googleマップの「共有」→「地図を埋め込む」のsrcに差し替えてください -->
         <iframe title="SHIBUYA FOWS の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://maps.google.com/maps?q=SHIBUYA+FOWS&hl=ja&z=16&output=embed"></iframe>
+          src="https://maps.google.com/maps?q=35.6615604,139.6979531&hl=ja&z=17&output=embed"></iframe>
       </div>
       <div class="ainfo">
         <h3><a href="https://shibuya-fows.jp/" target="_blank" rel="noopener">SHIBUYA<br>FOWS</a></h3>
@@ -412,7 +414,7 @@
       <h4>【服装・髪型について】</h4>
       <p>けが防止の為、ヒールのある靴や過度な厚底靴はご遠慮ください。また後方のお客様の視界を遮るような高さやボリュームのある髪型、大きめの髪飾りの着用はご遠慮ください。</p>
       <h4>【飲食物のお持ち込み禁止】</h4>
-      <p>館内への飲食物のお持ち込みは固くお断りいたします。お食事等で外に出た場合の再入場は、入場時にお渡しするチケットをご提示ください。<br>また、再入場時は1ドリンク代をお支払いください。</p>
+      <p>館内への飲食物のお持ち込みは固くお断りいたします。お食事等で外に出た場合の再入場は、入場時にご提示いただいたチケット画面をご提示ください。<br>また、再入場時は1ドリンク代をお支払いください。</p>
       <h4>【貴重品・手荷物の管理】</h4>
       <p>貴重品や手荷物はお客様ご自身での管理をお願いいたします。盗難・紛失の責任は負いかねます。</p>
     </div>
@@ -464,13 +466,6 @@ const GOODS = [
   {name:"ステッカー", sub:"オーロラ・ネイビー", price:"￥500", img:"goods-sticker.png"},
   {name:"NEW Goods", soon:true},
 ];
-/* 公式アーティストグッズ: 決まったら soon を外して img・price を入れてください */
-const ARTIST_GOODS = [
-  {name:"オーロラアクキー", soon:true},
-  {name:"缶バッジ(44mm)", soon:true},
-  {name:"木製お守り", soon:true},
-  {name:"イラストチェキカード<br>(ランダム4種 当たり付き)", soon:true},
-];
 /* FAQ: 準備ができたらここに追加すると自動で表示されます */
 const FAQ = [
   // {q:"オールスタンディングですか？", a:"はい、オールスタンディングです。"},
@@ -503,7 +498,6 @@ const goodHtml = g=>`
   <div class="good"><div class="gp${g.soon?" soon":""}">${g.soon?crownSvg+'<span>Coming<br>Soon</span>':IMG(g.img,g.name.replace(/<br>/g,""))}</div>
   <div class="gl"><div class="gn">${g.name}</div>${g.sub?`<div class="gs">${g.sub}</div>`:""}${g.price?`<div class="gy">${g.price}</div>`:""}</div></div>`;
 document.getElementById("goodsRow").innerHTML = GOODS.map(goodHtml).join("");
-document.getElementById("artistGoodsRow").innerHTML = ARTIST_GOODS.map(goodHtml).join("");
 
 if(FAQ.length){
   document.getElementById("faqBox").style.justifyContent="flex-start";
@@ -516,7 +510,9 @@ if(TIMETABLE.length){
 
 /* フライヤー拡大 */
 const lb = document.getElementById("lb");
-["flyerBtn","zoomBtn"].forEach(id=>document.getElementById(id).addEventListener("click",()=>lb.classList.add("on")));
+const lbImg = lb.querySelector("img");
+[["flyerBtn","flyer.png"],["zoomBtn","flyer.png"],["goodsLineupBtn","OriginalGoods_lineup.png"],["goodsZoomBtn","OriginalGoods_lineup.png"]].forEach(([id,src])=>
+  document.getElementById(id).addEventListener("click",()=>{ lbImg.src=src; lb.classList.add("on"); }));
 lb.addEventListener("click",()=>lb.classList.remove("on"));
 
 /* メニュー開閉 */
