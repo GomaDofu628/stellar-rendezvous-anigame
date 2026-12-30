@@ -405,9 +405,9 @@
     <h2 class="sec-title" style="margin-top:calc(var(--d)*70)">ACCESS</h2>
     <div class="access">
       <div class="map">
-        <!-- 埋め込み地図(OpenStreetMap)。エラーが出やすいGoogleマップ埋め込みをやめ、会場の座標にピンを立てています。詳細はとなりの「詳細マップ」(Googleマップ)へ -->
-        <iframe title="SHIBUYA FOWS の地図" loading="lazy"
-          src="https://www.openstreetmap.org/export/embed.html?bbox=139.6945%2C35.6593%2C139.7013%2C35.6638&amp;layer=mapnik&amp;marker=35.6615604%2C139.6979531"></iframe>
+        <!-- Googleマップ埋め込み(会場の座標を指定)。エラーが出る場合は、Googleマップの「共有」→「地図を埋め込む」のsrcに差し替えてください -->
+        <iframe title="SHIBUYA FOWS の地図" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=35.6615604,139.6979531&amp;hl=ja&amp;z=17&amp;output=embed"></iframe>
       </div>
       <div class="ainfo">
         <h3><a href="https://shibuya-fows.jp/" target="_blank" rel="noopener">SHIBUYA<br>FOWS</a></h3>
