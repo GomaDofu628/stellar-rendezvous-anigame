@@ -105,12 +105,12 @@
   .buy .g{font-size:calc(var(--d)*40);letter-spacing:.12em;color:var(--shu);font-weight:700}
 
   /* ---------- 追従「チケット購入はこちら」丸ボタン ---------- */
-  .fab{position:fixed;bottom:calc(var(--d)*40);right:max(calc(var(--d)*36),calc((100vw - 560px)/2 + var(--d)*36));z-index:250;width:calc(var(--d)*236);height:calc(var(--d)*236);border-radius:50%;background:var(--shu);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:calc(var(--d)*38);line-height:1.3;letter-spacing:.04em;box-shadow:0 calc(var(--d)*8) calc(var(--d)*24) rgba(0,0,0,.3);border:calc(var(--d)*5) solid #fff;animation:fabpulse 2.4s ease-in-out infinite}
+  .fab{position:fixed;bottom:calc(var(--d)*290);right:max(calc(var(--d)*36),calc((100vw - 560px)/2 + var(--d)*36));z-index:250;width:calc(var(--d)*236);height:calc(var(--d)*236);border-radius:50%;background:var(--aurora);text-shadow:0 1px 4px rgba(0,0,0,.45);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:calc(var(--d)*38);line-height:1.3;letter-spacing:.04em;box-shadow:0 calc(var(--d)*8) calc(var(--d)*24) rgba(0,0,0,.3);border:calc(var(--d)*5) solid #fff;animation:fabpulse 2.4s ease-in-out infinite}
   .fab:active{transform:scale(.95)}
   @keyframes fabpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
   /* タッチで出る魔法の星 */
   #magic{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden}
-  #magic i{position:absolute;left:0;top:0;display:block;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);background:linear-gradient(135deg,#0a4fd0 0%,#00c8a8 48%,#8b5cff 100%);will-change:transform,opacity}
+  #magic i{position:absolute;left:0;top:0;display:block;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%);background:linear-gradient(135deg,#fff3b0 0%,#ffd23c 45%,#e8a600 100%);filter:drop-shadow(0 0 3px rgba(255,200,40,.8));will-change:transform,opacity}
 
   /* ---------- 共通：リンクバー / 見出し ---------- */
   .linkbar{position:relative;display:block;width:calc(var(--d)*553);height:calc(var(--d)*58);background:none;border:0;color:inherit;font-family:inherit;cursor:pointer;text-align:left}
@@ -177,7 +177,8 @@
   .good{width:calc(var(--d)*360)}
   .good .gp{width:calc(var(--d)*360);height:calc(var(--d)*360);background:#fff;border:calc(var(--d)*3) solid #fff;border-radius:calc(var(--d)*34);overflow:hidden;box-shadow:0 0 0 calc(var(--d)*1.5) rgba(120,110,90,.2)}
   .good .gp img{width:100%;height:100%;object-fit:cover}
-  .good .gp.logo-gp{display:flex;align-items:center;justify-content:center}
+  .good .gp.logo-gp{position:relative;display:flex;align-items:center;justify-content:center}
+  .good .gp.logo-gp .newtag{position:absolute;left:calc(var(--d)*14);top:calc(var(--d)*14);background:var(--shu);color:#fff;font-family:"Jost",sans-serif;font-weight:800;font-size:calc(var(--d)*38);letter-spacing:.08em;line-height:1;padding:calc(var(--d)*9) calc(var(--d)*18);border-radius:calc(var(--d)*30);transform:rotate(-8deg)}
   .good .gp.logo-gp .lg{width:92%;aspect-ratio:640/172;overflow:hidden}
   .good .gp.logo-gp .lg img{width:105.26%;max-width:none;height:auto;margin-left:-2.63%;margin-top:-21.85%}
   .good .gp.soon{position:relative;border:calc(var(--d)*2) solid #222;box-shadow:none;display:flex;justify-content:center;padding-top:calc(var(--d)*110)}
@@ -214,10 +215,10 @@
   .faq-box{width:calc(var(--d)*842);min-height:calc(var(--d)*470);margin:calc(var(--d)*50) auto 0;background:var(--panel);border:calc(var(--d)*2) solid #b7ae9c;border-radius:calc(var(--d)*70);padding:calc(var(--d)*40) calc(var(--d)*44);display:flex;flex-direction:column;justify-content:center}
   .faq-box .coming{text-align:center}
   .faq-box details{border-bottom:1px solid #e4dfd2;padding:calc(var(--d)*22) 0}
-  .faq-box summary{cursor:pointer;font-weight:700;font-size:calc(var(--d)*30);list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq-box summary{cursor:pointer;font-weight:700;font-size:calc(var(--d)*40);line-height:1.5;list-style:none;display:flex;justify-content:space-between;gap:12px}
   .faq-box summary::after{content:"+";font-weight:400}
   .faq-box details[open] summary::after{content:"−"}
-  .faq-box details p{font-size:calc(var(--d)*28);line-height:1.8;margin-top:calc(var(--d)*14);color:#333}
+  .faq-box details p{font-size:calc(var(--d)*36);line-height:1.8;margin-top:calc(var(--d)*14);color:#333}
 
   footer{text-align:center;font-size:calc(var(--d)*22);letter-spacing:.1em;padding:calc(var(--d)*90) 0 calc(var(--d)*80)}
 
@@ -479,7 +480,7 @@ const GOODS = [
   {name:"アクリルキーホルダー", sub:"", price:"￥1,500", img:"goods-acrylic.png"},
   {name:"タオルハンカチ", sub:"(9.5cm x 9.5cm)", price:"￥1,000", img:"goods-towel.png"},
   {name:"ステッカー", sub:"オーロラ・ネイビー", price:"￥400", img:"goods-sticker.png"},
-  {name:"ロゴステッカー", sub:"NEW Goods", price:"￥400", logo:true},
+  {name:"ステッカー", sub:"", price:"￥400", logo:true},
 ];
 /* FAQ: 準備ができたらここに追加すると自動で表示されます */
 const FAQ = [
@@ -524,7 +525,7 @@ document.getElementById("gridMc").innerHTML = MC.map(card).join("");
 
 const crownSvg = '<svg class="crown" viewBox="0 0 100 80"><path d="M6 20 L28 42 L50 6 L72 42 L94 20 L84 70 Q50 78 16 70 Z" fill="#ffdc14"/><circle cx="6" cy="20" r="6" fill="#ffdc14"/><circle cx="50" cy="6" r="6" fill="#ffdc14"/><circle cx="94" cy="20" r="6" fill="#ffdc14"/></svg>';
 const goodHtml = g=>`
-  <div class="good"><div class="gp${g.soon?" soon":""}${g.logo?" logo-gp":""}">${g.logo?'<div class="lg"><img src="logo.png" alt="ステラランデヴー ロゴ"></div>':g.soon?crownSvg+'<span>Coming<br>Soon</span>':IMG(g.img,g.name.replace(/<br>/g,""))}</div>
+  <div class="good"><div class="gp${g.soon?" soon":""}${g.logo?" logo-gp":""}">${g.logo?'<div class="lg"><img src="logo.png" alt="ステラランデヴー ロゴ"></div><span class="newtag">NEW!</span>':g.soon?crownSvg+'<span>Coming<br>Soon</span>':IMG(g.img,g.name.replace(/<br>/g,""))}</div>
   <div class="gl"><div class="gn">${g.name}</div>${g.sub?`<div class="gs">${g.sub}</div>`:""}${g.price?`<div class="gy">${g.price}</div>`:""}</div></div>`;
 document.getElementById("goodsRow").innerHTML = GOODS.map(goodHtml).join("");
 
